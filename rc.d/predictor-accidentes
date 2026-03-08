@@ -1,0 +1,39 @@
+#!/bin/sh
+
+# PROVIDE: predictor_accidentes
+# REQUIRE: LOGIN
+# KEYWORD: shutdown
+
+. /etc/rc.subr
+
+name="predictor_accidentes"
+rcvar="predictor_accidentes_enable"
+
+load_rc_config $name
+
+: ${predictor_accidentes_enable:="NO"}
+: ${predictor_accidentes_chdir:="/usr/local/etc/predictor-accidentes"}
+: ${predictor_accidentes_log:="/var/log/predictor_accidentes.log"}
+
+pidfile="/var/run/${name}.pid"
+procname="/usr/local/bin/predictor-accidentes"
+
+# USAMOS -u dentro de command_args para que daemon haga el cambio de usuario
+command="/usr/sbin/daemon"
+command_args="-f -p ${pidfile} -u nobody -o ${predictor_accidentes_log} ${procname}"
+
+start_precmd="predictor_accidentes_precmd"
+
+predictor_accidentes_precmd()
+{
+    echo "Verificando dependencias en ${predictor_accidentes_chdir}..."
+    if [ ! -r "${predictor_accidentes_chdir}/modelo_accidentes.onnx" ]; then
+        err 1 "Error: No se puede leer el modelo ONNX en ${predictor_accidentes_chdir}"
+    fi
+
+    # Aseguramos que el log sea escribible por nobody antes de lanzar
+    touch "${predictor_accidentes_log}"
+    chown nobody "${predictor_accidentes_log}"
+}
+
+run_rc_command "$1"

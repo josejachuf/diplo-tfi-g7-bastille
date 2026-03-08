@@ -1,0 +1,91 @@
+{
+  "model_info": {
+    "version": "3.0",
+    "n_features": 29,
+    "feature_names": [
+      "Densidad_de_Tráfico",
+      "Límite_de_Velocidad",
+      "Riesgo_Noche_Sin_Luz",
+      "Clima_Peligroso",
+      "Condicion_Resbaladiza",
+      "Velocidad_Alta",
+      "Clima_despejado",
+      "Clima_lluvioso",
+      "Clima_neblinoso",
+      "Clima_nevado",
+      "Clima_tormentoso",
+      "Tipo_de_Camino_autopista",
+      "Tipo_de_Camino_camino rural",
+      "Tipo_de_Camino_camino urbano",
+      "Momento_del_Día_atardecer",
+      "Momento_del_Día_mañana",
+      "Momento_del_Día_noche",
+      "Momento_del_Día_tarde",
+      "Condición_del_Camino_congelado",
+      "Condición_del_Camino_mojado",
+      "Condición_del_Camino_seco",
+      "Tipo_de_Vehículo_auto",
+      "Tipo_de_Vehículo_bus",
+      "Tipo_de_Vehículo_camion",
+      "Tipo_de_Vehículo_camioneta",
+      "Tipo_de_Vehículo_moto",
+      "Condición_de_Iluminación_Vial_luz artificial",
+      "Condición_de_Iluminación_Vial_luz diurna",
+      "Condición_de_Iluminación_Vial_sin luz"
+    ]
+  },
+  "encoders": {
+    "Clima": {
+      "classes": [
+        "despejado",
+        "lluvioso",
+        "neblinoso",
+        "nevado",
+        "tormentoso"
+      ]
+    },
+    "Tipo_de_Camino": {
+      "classes": [
+        "autopista",
+        "camino rural",
+        "camino urbano"
+      ]
+    },
+    "Momento_del_Día": {
+      "classes": [
+        "atardecer",
+        "mañana",
+        "noche",
+        "tarde"
+      ]
+    },
+    "Condición_del_Camino": {
+      "classes": [
+        "congelado",
+        "mojado",
+        "seco"
+      ]
+    },
+    "Tipo_de_Vehículo": {
+      "classes": [
+        "auto",
+        "bus",
+        "camion",
+        "camioneta",
+        "moto"
+      ]
+    },
+    "Condición_de_Iluminación_Vial": {
+      "classes": [
+        "luz artificial",
+        "luz diurna",
+        "sin luz"
+      ]
+    }
+  },
+  "thresholds": {
+    "low_risk": 0.40,
+    "medium_risk": 0.47,
+    "high_risk": 0.56
+  }
+}

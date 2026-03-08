@@ -1,0 +1,35 @@
+PKG nginx
+
+CMD mkdir -p /usr/local/bin
+CMD mkdir -p /usr/local/etc/rc.d
+CMD mkdir -p /usr/local/etc/predictor-accidentes
+CMD mkdir -p /usr/local/www/predictor-frontend
+
+CP rc.d/predictor-accidentes /usr/local/etc/rc.d/predictor_accidentes
+CP bin/predictor-accidentes /usr/local/bin/predictor-accidentes
+CP nginx/nginx.conf /usr/local/etc/nginx/nginx.conf
+CP html/. /usr/local/www/predictor-frontend/
+CMD chown -R www:www /usr/local/www/predictor-frontend
+
+CP bin/modelo_accidentes.onnx /usr/local/etc/predictor-accidentes/
+CP bin/modelo_config.json /usr/local/etc/predictor-accidentes/
+
+CMD chown root:wheel /usr/local/etc/rc.d/predictor_accidentes
+CMD chmod 555 /usr/local/etc/rc.d/predictor_accidentes
+
+CMD chown root:wheel /usr/local/bin/predictor-accidentes
+CMD chmod 755 /usr/local/bin/predictor-accidentes
+
+CMD touch /var/log/predictor_accidentes.log
+CMD chown nobody:wheel /var/log/predictor_accidentes.log
+CMD chmod 644 /var/log/predictor_accidentes.log
+
+CMD chown -R nobody:wheel /usr/local/etc/predictor-accidentes
+CMD chmod 755 /usr/local/etc/predictor-accidentes
+
+SYSRC nginx_enable="YES"
+SYSRC predictor_accidentes_enable="YES"
+
+RENDER /usr/local/etc/nginx/nginx.conf
+
+RESTART
